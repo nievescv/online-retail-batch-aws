@@ -1,0 +1,7 @@
+Rules = [
+    IsComplete "invoice",
+    IsComplete "customer_id",
+    IsComplete "description",
+    ColumnValues "price" >= 0,
+    ColumnDataType "quantity" = "BIGINT"
+]
