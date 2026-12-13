@@ -167,6 +167,14 @@ El top 10 de clientes concentra **2,71 M€ (14,3 %)**. El cliente 18102 aporta 
 
 > Recreación del panel a partir de los CSV exportados de Athena. El `.pbix` no se incluye; la memoria documenta el paso a paso en Power BI.
 
+### Comprobación de los resultados
+
+```bash
+python scripts/verificar_resultados.py
+```
+
+El script relee los tres CSV, recalcula los totales y falla si alguno no cuadra con las cifras de este README. No necesita dependencias: solo la biblioteca estándar.
+
 ## Estructura del repositorio
 
 ```text
@@ -180,6 +188,8 @@ El top 10 de clientes concentra **2,71 M€ (14,3 %)**. El cliente 18102 aporta 
 ├── sql/
 │   ├── 01_ddl_tabla.sql      # base de datos y tabla externa
 │   └── 02_consultas.sql      # consultas de explotación
+├── scripts/
+│   └── verificar_resultados.py
 ├── .gitattributes
 ├── .gitignore
 ├── LICENSE
@@ -195,6 +205,7 @@ El top 10 de clientes concentra **2,71 M€ (14,3 %)**. El cliente 18102 aporta 
 5. **Transforma** con un job visual: Data Catalog → Filter (`price >= 0` y `invoice` no nulo) → Change Schema → S3 en Parquet + Snappy.
 6. **Consulta** en Athena: ejecuta `sql/01_ddl_tabla.sql` y después `sql/02_consultas.sql`. Configura antes la ubicación de resultados en `athena-results/`.
 7. **Visualiza** cargando los tres CSV de `data/resultados/` en Power BI.
+8. **Comprueba** que las cifras cuadran con `python scripts/verificar_resultados.py`.
 
 > **Nota de reproducción:** al exportar de Athena, las cifras grandes pueden salir en notación científica (`1.654126004E7`). Si se cargan como texto, el eje de Power BI se rompe. En este repositorio los CSV están normalizados a decimal; al repetir el flujo, exporta con `CAST(... AS DECIMAL(18,2))` o importa la columna como número decimal.
 >
