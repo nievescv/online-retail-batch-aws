@@ -221,3 +221,7 @@ El top 10 de clientes concentra **2,71 M€ (14,3 %)**. El cliente 18102 aporta 
 Código, consultas y documentación bajo [licencia MIT](LICENSE).
 
 El dataset **Online Retail II** pertenece a UCI Machine Learning Repository y se distribuye con licencia **CC BY 4.0**. Este repositorio no redistribuye el CSV original: solo enlaces de descarga y resultados agregados.
+
+## Autora
+
+**Nieves Casado Vicente** — ASIR · Big Data & IA · 2026/2027
