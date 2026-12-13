@@ -165,7 +165,7 @@ El top 10 de clientes concentra **2,71 M€ (14,3 %)**. El cliente 18102 aporta 
 
 ![Cuadro de mando](docs/capturas/04-cuadro-de-mando.png)
 
-> Recreación del panel a partir de los tres CSV exportados de Athena. El `.pbix` no se incluye; la memoria documenta el paso a paso en Power BI.
+> Recreación del panel a partir de los CSV exportados de Athena. El `.pbix` no se incluye; la memoria documenta el paso a paso en Power BI.
 
 ## Estructura del repositorio
 
